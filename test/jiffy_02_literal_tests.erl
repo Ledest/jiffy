@@ -33,6 +33,11 @@ nil_test_() ->
         {"Encode", ?_assertEqual(<<"null">>, enc(nil, [use_nil]))}
     ]}.
 
+undefined_as_null_test_() ->
+    {"null", [
+        {"Encode", ?_assertEqual(<<"null">>, enc(undefined, [undefined_as_null]))}
+    ]}.
+
 null_term_test_() ->
     T = [
         {undefined, [{null_term, undefined}]},

@@ -44,6 +44,7 @@
                         | pretty
                         | force_utf8
                         | use_nil
+                        | undefined_as_null
                         | escape_forward_slashes
                         | {bytes_per_iter, non_neg_integer()}
                         | {bytes_per_red, non_neg_integer()}.
