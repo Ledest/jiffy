@@ -46,6 +46,7 @@ typedef struct {
     int             uescape;
     int             pretty;
     int             use_nil;
+    int             undefined_as_null;
     int             escape_forward_slashes;
 
     int             shiftcnt;
@@ -820,6 +821,8 @@ encode_init(ErlNifEnv* env, int argc, const ERL_NIF_TERM argv[])
             e->escape_forward_slashes = 1;
         } else if(enif_is_identical(val, e->atoms->atom_use_nil)) {
             e->use_nil = 1;
+        } else if(enif_is_identical(val, e->atoms->atom_undefined_as_null)) {
+            e->undefined_as_null = 1;
         } else if(enif_is_identical(val, e->atoms->atom_force_utf8)) {
             // Ignore, handled in Erlang
         } else if(get_bytes_per_iter(env, val, &(e->bytes_per_red))) {
@@ -995,6 +998,11 @@ encode_iter(ErlNifEnv* env, int argc, const ERL_NIF_TERM argv[])
                     goto done;
                 }
             } else if(e->use_nil && enif_is_identical(curr, e->atoms->atom_nil)) {
+                if(!enc_literal(e, "null", 4)) {
+                    ret = enc_error(e, "null");
+                    goto done;
+                }
+            } else if(e->undefined_as_null && enif_is_identical(curr, e->atoms->atom_undefined)) {
                 if(!enc_literal(e, "null", 4)) {
                     ret = enc_error(e, "null");
                     goto done;
