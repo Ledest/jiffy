@@ -3,6 +3,7 @@
 
 -module(jiffy).
 -export([decode/1, decode/2, encode/1, encode/2]).
+-compile([no_inline, nowarn_nif_inline]).
 -define(NOT_LOADED, not_loaded(?LINE)).
 
 -on_load(init/0).
